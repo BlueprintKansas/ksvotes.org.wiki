@@ -67,7 +67,7 @@ If validation succeeds, display the normalized address as part of Step 4, but *d
 
 ## Step 4
 
-Display validated, normalized address.
+Display validated, normalized address, but with *bold note* indicating it will not be used on the form.
 
 Form with:
 
