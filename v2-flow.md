@@ -45,10 +45,15 @@ Form with:
 
 ## Step 1AB
 
-The Advanced Ballot form. The assumption here is that the user is already registered. We may arrive here from [Step 8](#step-8) if the user is first registering to vote.
+The Advanced Ballot form. The assumption here is that the user is already registered (we may even arrive here from [Step 8](#step-8)), but may want to do one of three things:
+
+* Change their registration (moved, change party, etc)
+* Apply for advanced ballot for upcoming election(s)
+* Apply for permanent advanced ballot. if the user is first registering to vote.
 
 Form with:
 
+* Link to [Step 1VR](#step-1VR) change their registration.
 * Which election do you wish to apply for an Advanced Ballot? Dropdown options should include any upcoming elections for the current calendar year (maximum of 2 -- primary and general). (We probably need a DB table just for elections and their dates, so we do not have to manually edit this dropdown's options.) The user may select *multiple* elections. If they select "primary" then they should be prompted to select which party they want the ballot for. There's some potential conflict here if the user is an Unaffiliated voter, so we need language that specifies that selecting a party's ballot different from their registration (which we know from Step 0) will be interpreted as a switch in party. This requires some UX teasing out. 
 * OR, a checkbox for "do you wish to apply for permanent advanced ballot" with some language about eligibility.
 
