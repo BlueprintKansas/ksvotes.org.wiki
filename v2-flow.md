@@ -23,7 +23,7 @@ On POST, the server will:
 
  * validate whether the user is already registered, using the [ksmyvoteinfo-py](https://github.com/BlueprintKansas/ksmyvoteinfo-py) package.
  * if the user is already registered, then the response is a redirect to [step 1AB](#step-1AB).
- * if the user is not already registered, then the response is a redirect to [step 1R](#step-1VR).
+ * if the user is not already registered, then the response is a redirect to [step 1VR](#step-1VR).
 
 Regardless of the response, server writes all PII as encrypted blob to persistent store (PostgreSQL). Persistent store should also have auto-generated session UUID (used as the session cookie value), any ref code, and timestamps.
 
@@ -44,7 +44,7 @@ Form with:
 
 ## Step 1AB
 
-The Advanced Ballot form. The assumption here is that the user is already registered.
+The Advanced Ballot form. The assumption here is that the user is already registered. We may arrive here from [Step 8](#step-8) if the user is first registering to vote.
 
 Form with:
 
@@ -53,7 +53,7 @@ Form with:
 
 On POST, the server should validate that either the checkbox was checked, or one or more elections were selected. If a primary election was selected, verify that the party was also selected. *TODO* We may need to stop the process here with an error if they are Unaffiliated and have selected a party.
 
-A valid request should redirect to [Step 3][#step-3].
+If the session already has all the PII necessary, then redirect to [Step 6](#step-6). Otherwise, a valid request should redirect to [Step 3AB](#step-3AB).
 
 ## Step 2
 
@@ -66,7 +66,9 @@ Form with:
 * suffix (dropdown, optional)
 * were you previously registered to vote under a different name? checkbox, toggles a hidden-by-default form asking for same fields, under previous name
 
-## Step 3
+On POST, save to psql and redirect to [Step 3VR](#step-3VR).
+
+## Step 3VR
 
 Form with:
 
@@ -78,21 +80,29 @@ Form with:
 * Previously registered to vote at a different address? checkbox, toggles a hidden-by-default form asking for previous address
 * Do you have a separate mailing address? checkbox, toggles a hidden-by-default form asking for mailing address
 
-On submit, server should validate address using the USPS API.
+On POST, server should validate all user-supplied addresses using the USPS API.
 
-If validation fails, re-render form with a bold red error message and common helpful hints. (TODO: should allow the user to somehow override the validation?)
+If server validation fails, re-render form with a bold red error message and common helpful hints. (TODO: should allow the user to somehow override the validation?)
 
-If validation succeeds, display the normalized address as part of Step 4, but *do not include it on the form image*. Use whatever the user enters on the form itself.
+If validation succeeds, save both user-supplied and USPS values to psql and redirect to [Step 4](#step-4).
+
+## Step 3AB
+
+Identical to [Step 3VR](#step-3VR), except that we do not ask for previous address.
+
+On POST success, redirect to [Step 5AB](#step-5AB).
 
 ## Step 4
 
-Display validated, normalized address, but with *bold note* indicating it will not be used on the form.
+Display validated, normalized USPS addresses, but with *bold note* indicating they will not be used on the form.
 
 Form with:
 
 * Choice of party (dropdown, required)
 
-## Step 5
+On POST, validate value is, in fact, a party, and on success, write to psql and redirect to [Step 5VR](#step-5VR).
+
+## Step 5VR
 
 Form with:
 
@@ -100,11 +110,31 @@ Form with:
 
 NOTE: we may combine Steps 4 and 5 based on user feedback. The Identification screen may need a wall of text and stand alone.
 
+On POST, store the ID number. Assemble the NVRIS payload and send to NVRIS. Wait for response. Cache the image in the psql session and redirect to [Step 6](#step-6).
+
+## Step 5AB
+
+Form with:
+
+* Identification
+
+We require Driver's license or state-issued ID number. `NONE` is not an option for the Advanced Ballot flow.
+
+On POST, store the ID number. Assemble the NVRIS payload and send to NVRIS. Wait for response. Cache the image in the psql session and redirect to [Step 6](#step-6).
+
 ## Step 6
 
 NVRIS form preview. Important that we cache this image in the session so that user clicks "back" after signing that we can persist the preview. Should invalidate the cache if user clicks "back" to re-enter any information.
 
 Include signing box beneath preview image.
+
+On POST,
+
+* validate that we have received signature
+* Save to psql session
+* Assemble the NVRIS payload and send to NVRIS. Wait for response.
+* Cache the NVRIS image in the psql session.
+* redirect to [Step 7](#step-7).
 
 ## Step 7
 
@@ -114,6 +144,17 @@ Include County contact information, including email address. We have county alre
 
 Include "I affirm that..." checkbox between the signed form preview image.
 
+On POST,
+
+* Validate the affirmation checkbox
+* Save to psql session
+* Assemble the NVRIS payload and send to NVRIS. Wait for response.
+* Cache the NVRIS image in the psql session.
+* Queue the emails for sending.
+* Redirect to [Step 8](#step-8).
+
 ## Step 8
 
-Confirmation receipt. No form. If we get to (b) advanced ballot feature, then a link to begin that flow.
+Confirmation receipt of emails sent.
+
+If this was the VR flow, then add a link to the AB flow in [Step 1AB](#step-1AB). Since we have all the PII at this point, we just need the election selection(s) or permanent checkbox values.
