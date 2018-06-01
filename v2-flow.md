@@ -1,8 +1,9 @@
-The UX flow of version 2 differs with three primary changes:
+The UX flow of version 2 differs with four primary changes:
 
 * capture user contact info (name, dob, county, email, phone) on first step
 * perform SOS already registered check within the app itself (keep users on our site)
 * reduce total time to complete flow
+* offer Advanced Ballot registrations
 
 Every input should have a (?) icon next to it that, onclick, answers the question: why are we asking you for this?
 
