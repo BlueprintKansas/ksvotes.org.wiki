@@ -128,6 +128,8 @@ NVRIS form preview. Important that we cache this image in the session so that us
 
 Include signing box beneath preview image.
 
+If this is the non-permanent Advanced Ballot flow (AV1), and we have multiple selected elections, we need a separate form for each election.
+
 On POST,
 
 * validate that we have received signature
