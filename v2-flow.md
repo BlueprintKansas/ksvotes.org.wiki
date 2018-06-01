@@ -19,9 +19,13 @@ Landing page is a form asking for:
 
 If the home page is requested with `?ref=XXXX` GET param, persist that ref code value as a hidden input in the form.
 
-On POST, server writes all those as encrypted blob to both session store (Redis) and persistent store (PostgreSQL). Persistent store should also have UUID, any ref code, and timestamp.
+On POST, the server will:
 
-Using name, DOB and county, do the lookup via web scrape of the SOS site. Based on SOS response, present confirmation to the user and either (a) initiate registration flow, or (b) initiate advanced ballot flow. For now, we are concentrating on (a) since that represents v1 functionality.
+ * validate whether the user is already registered, using the [ksmyvoteinfo-py](https://github.com/BlueprintKansas/ksmyvoteinfo-py) package.
+ * if the user is already registered, then the response is a redirect to [step 1AB](#step-1AB).
+ * if the user is not already registered, then the response is a redirect to [step 1R](#step-1VR).
+
+Regardless of the response, server writes all PII as encrypted blob to persistent store (PostgreSQL). Persistent store should also have auto-generated session UUID (used as the session cookie value), any ref code, and timestamps.
 
 ## Step 0x
 
@@ -29,12 +33,27 @@ This alternate landing page will pre-populate the form via a POST with a `ref=XX
 
 From a technical POV, this could be a single landing page, where a `POST https://ksvotes.org/?ref=XXXX` and a `GET https://ksvotes.org/?ref=XXXX` both respond with the same form.
 
-## Step 1
+## Step 1VR
+
+Start the Voter Registration process. Should contain some text about "We could not find a record of your registration. If you have recently registered to vote, it may take some time for your record to be updated."
 
 Form with:
 
 * Are you a citizen? checkbox, required
 * Will you be at least 18 yo by the next election? checkbox, optional
+
+## Step 1AB
+
+The Advanced Ballot form. The assumption here is that the user is already registered.
+
+Form with:
+
+* Which election do you wish to apply for an Advanced Ballot? Dropdown options should include any upcoming elections for the current calendar year (maximum of 2 -- primary and general). (We probably need a DB table just for elections and their dates, so we do not have to manually edit this dropdown's options.) The user may select *multiple* elections. If they select "primary" then they should be prompted to select which party they want the ballot for. There's some potential conflict here if the user is an Unaffiliated voter, so we need language that specifies that selecting a party's ballot different from their registration (which we know from Step 0) will be interpreted as a switch in party. This requires some UX teasing out. 
+* OR, a checkbox for "do you wish to apply for permanent advanced ballot" with some language about eligibility.
+
+On POST, the server should validate that either the checkbox was checked, or one or more elections were selected. If a primary election was selected, verify that the party was also selected. *TODO* We may need to stop the process here with an error if they are Unaffiliated and have selected a party.
+
+A valid request should redirect to [Step 3][#step-3].
 
 ## Step 2
 
