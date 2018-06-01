@@ -36,7 +36,7 @@ From a technical POV, this could be a single landing page, where a `POST https:/
 
 ## Step 1VR
 
-Start the Voter Registration process. Should contain some text about "We could not find a record of your registration. If you have recently registered to vote, it may take some time for your record to be updated."
+Start the Voter Registration process. Should contain some text about "We could not find a record of your registration. If you have recently registered to vote, it may take some time for your record to be updated. If you know are registered, and want to apply for Advanced Ballot, click here (link to Step 1AB)."
 
 Form with:
 
