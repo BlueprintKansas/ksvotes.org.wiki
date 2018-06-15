@@ -80,9 +80,11 @@ The service performs the following basic processes in this order:
 4. Generate UUID to serve as file name. Upload to s3 bucket.
 5. respond to POST request with:
 
+```json
 {
     filledForm: `https://voter-registration-forms.s3.amazonaws.com/${UUID}.png`
 }
+```
 
 Where uuid is from Step 4 above.
 
