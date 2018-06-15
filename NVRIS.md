@@ -82,7 +82,7 @@ The service performs the following basic processes in this order:
 
 ```json
 {
-    filledForm: `https://voter-registration-forms.s3.amazonaws.com/${UUID}.png`
+    "filledForm": "https://voter-registration-forms.s3.amazonaws.com/${UUID}.png"
 }
 ```
 
