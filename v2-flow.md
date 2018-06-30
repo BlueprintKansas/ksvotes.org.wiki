@@ -32,6 +32,8 @@ Regardless of the response, server writes all PII as encrypted blob to persisten
 
 This alternate landing page will pre-populate the form via a POST with a `ref=XXXX` code. This allows referring sites to POST us PII and a ref code. It is likely that the referring site will *not* pass us County or DOB, so those fields will not be populated.
 
+On successful POST, saves the PII as a new session and redirects to [Step 0](#Step0).
+
 ## Step 1
 
 Assuming they are already registered, the voter may want to do one of three things:
