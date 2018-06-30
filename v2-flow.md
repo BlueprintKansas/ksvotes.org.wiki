@@ -23,7 +23,7 @@ If the home page is requested with `?ref=XXXX` GET param, persist that ref code 
 On POST, the server will:
 
  * validate whether the user is already registered, using the [ksmyvoteinfo-py](https://github.com/BlueprintKansas/ksmyvoteinfo-py) package.
- * if the user is already registered, then the response is a redirect to [step 1AB](#step-1AB).
+ * if the user is already registered, then the response is a redirect to [step 1](#step-1).
  * if the user is not already registered, then the response is a redirect to [step 1VR](#step-1VR).
 
 Regardless of the response, server writes all PII as encrypted blob to persistent store (PostgreSQL). Persistent store should also have auto-generated session UUID (used as the session cookie value), any ref code, and timestamps.
@@ -32,7 +32,15 @@ Regardless of the response, server writes all PII as encrypted blob to persisten
 
 This alternate landing page will pre-populate the form via a POST with a `ref=XXXX` code. This allows referring sites to POST us PII and a ref code. It is likely that the referring site will *not* pass us County or DOB, so those fields will not be populated.
 
-From a technical POV, this could be a single landing page, where a `POST https://ksvotes.org/?ref=XXXX` and a `GET https://ksvotes.org/?ref=XXXX` both respond with the same form.
+## Step 1
+
+Assuming they are already registered, the voter may want to do one of three things:
+
+* Change their registration (moved, change party, etc)
+* Apply for advanced ballot for upcoming election(s)
+* Apply for permanent advanced ballot.
+
+This is just a page with links and helpful text.
 
 ## Step 1VR
 
@@ -45,11 +53,7 @@ Form with:
 
 ## Step 1AB
 
-The Advanced Ballot form. The assumption here is that the user is already registered (we may even arrive here from [Step 8](#step-8)), but may want to do one of three things:
-
-* Change their registration (moved, change party, etc)
-* Apply for advanced ballot for upcoming election(s)
-* Apply for permanent advanced ballot. if the user is first registering to vote.
+The Advanced Ballot form. The assumption here is that the user is already registered (we may even arrive here from [Step 8](#step-8)).
 
 Form with:
 
