@@ -65,7 +65,7 @@ Form with:
 
 On POST, the server should validate that either the checkbox was checked, or one or more elections were selected. If a primary election was selected, verify that the party was also selected. *TODO* We may need to stop the process here with an error if they are Unaffiliated and have selected a party.
 
-If the session already has all the PII necessary, then redirect to [Step 6](#step-6). Otherwise, a valid request should redirect to [Step 3AB](#step-3AB).
+If the session already has all the PII necessary, then redirect to [Step 6VR](#step-6VR). Otherwise, a valid request should redirect to [Step 3AB](#step-3AB).
 
 ## Step 2
 
@@ -132,15 +132,13 @@ Form with:
 
 We require Driver's license or state-issued ID number. `NONE` is not an option for the Advanced Ballot flow.
 
-On POST, store the ID number. Assemble the NVRIS payload and send to NVRIS. Wait for response. Cache the image in the psql session and redirect to [Step 6](#step-6).
+On POST, store the ID number. Assemble the NVRIS payload and send to NVRIS. Wait for response. Cache the image in the psql session and redirect to [Step 6AB](#step-6AB).
 
-## Step 6
+## Step 6VR
 
 NVRIS form preview. Important that we cache this image in the session so that user clicks "back" after signing that we can persist the preview. Should invalidate the cache if user clicks "back" to re-enter any information.
 
 Include signing box beneath preview image.
-
-If this is the non-permanent Advanced Ballot flow (AV1), and we have multiple selected elections, we need a separate form for each election.
 
 On POST,
 
@@ -150,7 +148,16 @@ On POST,
 * Cache the NVRIS image in the psql session.
 * redirect to [Step 7](#step-7).
 
-## Step 7
+
+## Step 6AB
+
+Identical to [Step 6VR](#step-6vr), but for Advanced Ballot preview.
+
+If this is the non-permanent Advanced Ballot flow (AV1), and we have multiple selected elections, we need a separate form for each election.
+
+On successful POST, redirect to [Step 7AB](#step-7ab).
+
+## Step 7VR
 
 NVRIS signed form preview.
 
@@ -167,8 +174,20 @@ On POST,
 * Queue the emails for sending.
 * Redirect to [Step 8](#step-8).
 
-## Step 8
+## Step 7AB
+
+Identical to [Step 7VR](#step-7vr) but for Advanced Ballots.
+
+On successful POST, redirect to [Step 8AB](#step-8ab).
+
+## Step 8VR
 
 Confirmation receipt of emails sent.
 
-If this was the VR flow, then add a link to the AB flow in [Step 1AB](#step-1AB). Since we have all the PII at this point, we just need the election selection(s) or permanent checkbox values.
+Add a link to the AB flow in [Step 1AB](#step-1AB). Since we have all the PII at this point, we just need the election selection(s) or permanent checkbox values.
+
+## Step 8AB
+
+Confirmation receipt of emails sent.
+
+TODO other calls to action?
