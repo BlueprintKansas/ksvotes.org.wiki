@@ -8,7 +8,6 @@ It accepts a POST request:
 
 ```json
 {
-  "body": {
     "00_citizen_yes": true,
     "00_citizen_no": true,
     "00_eighteenPlus_yes": true,
@@ -61,7 +60,6 @@ It accepts a POST request:
     "B_zipCode": "66044",
     "D_helper": "Somebody Else",
     "signature": "data:image/png;base64,[base64-encoded-string-here]"
-  }
 }
 ```
 
