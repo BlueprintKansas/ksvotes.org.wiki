@@ -28,15 +28,32 @@ gather input, and then redirect to KSVotes.
      <input name="phone" value="" placeholder="555-555-5555" type="tel"> Phone
     </div>
 
-    <button id="submit">Submit</button>
+    <button>Submit</button>
  </div>
 
  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
  <script>
-   $('#submit').on('click', function(ev) {
-     let $form = $('#ksvotes');
-     let $payload = $form.serialize();
-     alert("Save " + $payload + " and then redirect to ksvotes.org");
+   let $form = $('#ksvotes');
+   $form.on('submit', function(ev, opts) {
+     let options = opts || {};
+     if (!options.payload_saved) {
+       let $payload = $form.serialize();
+
+       // pause our ksvotes form submit to save the data locally
+       ev.preventDefault();
+
+       // send the data to our own server
+       $.ajax({
+         method: 'POST', // IMPORTANT to keep PII out of your server logs
+         data: $payload,
+         complete: function(data) {
+           // pick up where we left off and continue to ksvotes
+           $(ev.currentTarget).trigger('submit', { 'payload_saved': true });
+         }
+       });
+     } else {
+       alert("Sending data to KSVotes!");
+     }
    });
  </script>
 </body>
