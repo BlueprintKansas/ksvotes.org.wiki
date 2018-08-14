@@ -3,6 +3,17 @@
 You can use the KSVotes `ref` feature to send a reference code to initiate a registration
 session.
 
+There are two ways to use `ref`.
+
+### GET request
+
+If you enter `https://ksvotes.org/ref?ref=your-org` into your browser, the `your-org` ref code will be
+saved and used for every registration until your browser is restarted.
+
+### POST request
+
+You can host a form on your own server, in order to capture voter information before redirecting to KSVotes.org.
+
 This example HTML snippet shows how you can create a form,
 gather input, and then redirect to KSVotes.
 
