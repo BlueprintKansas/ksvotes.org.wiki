@@ -1,3 +1,11 @@
+## The ref feature
+
+You can use the KSVotes `ref` feature to send a reference code to initiate a registration
+session.
+
+This example HTML snippet shows how you can create a form,
+gather input, and then redirect to KSVotes.
+
 ```html
 <html>
 <body>
