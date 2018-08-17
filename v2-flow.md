@@ -24,7 +24,7 @@ On POST, the server will:
 
  * validate whether the user is already registered, using the [ksmyvoteinfo-py](https://github.com/BlueprintKansas/ksmyvoteinfo-py) package.
  * if the user is already registered, then the response is a redirect to [step 1](#step-1).
- * if the user is not already registered, then the response is a redirect to [step 1VR](#step-1VR).
+ * if the user is not already registered, then the response is a redirect to [step 1VR](#step-1vr).
 
 Regardless of the response, server writes all PII as encrypted blob to persistent store (PostgreSQL). Persistent store should also have auto-generated session UUID (used as the session cookie value), any ref code, and timestamps.
 
@@ -59,7 +59,7 @@ The Advanced Ballot form. The assumption here is that the user is already regist
 
 Form with:
 
-* Link to [Step 1VR](#step-1VR) change their registration.
+* Link to [Step 1VR](#step-1vr) change their registration.
 * Which election do you wish to apply for an Advanced Ballot? Dropdown options should include any upcoming elections for the current calendar year (maximum of 2 -- primary and general). (We probably need a DB table just for elections and their dates, so we do not have to manually edit this dropdown's options.) The user may select *multiple* elections. If they select "primary" then they should be prompted to select which party they want the ballot for. There's some potential conflict here if the user is an Unaffiliated voter, so we need language that specifies that selecting a party's ballot different from their registration (which we know from Step 0) will be interpreted as a switch in party. This requires some UX teasing out. 
 * OR, a checkbox for "do you wish to apply for permanent advanced ballot" with some language about eligibility.
 
