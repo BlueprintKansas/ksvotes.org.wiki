@@ -32,7 +32,7 @@ Regardless of the response, server writes all PII as encrypted blob to persisten
 
 This alternate landing page will pre-populate the form via a POST with a `ref=XXXX` code. This allows referring sites to POST us PII and a ref code. It is likely that the referring site will *not* pass us County or DOB, so those fields will not be populated.
 
-On successful POST, saves the PII as a new session and redirects to [Step 0](#Step-0).
+On successful POST, saves the PII as a new session and redirects to [Step 0](#step-0).
 
 ## Step 1
 
@@ -65,7 +65,7 @@ Form with:
 
 On POST, the server should validate that either the checkbox was checked, or one or more elections were selected. If a primary election was selected, verify that the party was also selected. *TODO* We may need to stop the process here with an error if they are Unaffiliated and have selected a party.
 
-If the session already has all the PII necessary, then redirect to [Step 6AB](#step-6ab). Otherwise, a valid request should redirect to [Step 3AB](#step-3AB).
+If the session already has all the PII necessary, then redirect to [Step 6AB](#step-6ab). Otherwise, a valid request should redirect to [Step 3AB](#step-3ab).
 
 ## Step 2
 
@@ -78,7 +78,7 @@ Form with:
 * suffix (dropdown, optional)
 * were you previously registered to vote under a different name? checkbox, toggles a hidden-by-default form asking for same fields, under previous name
 
-On POST, save to psql and redirect to [Step 3VR](#step-3VR).
+On POST, save to psql and redirect to [Step 3VR](#step-3vr).
 
 ## Step 3VR
 
@@ -100,9 +100,9 @@ If validation succeeds, save both user-supplied and USPS values to psql and redi
 
 ## Step 3AB
 
-Identical to [Step 3VR](#step-3VR), except that we do not ask for previous address.
+Identical to [Step 3VR](#step-3vr), except that we do not ask for previous address.
 
-On POST success, redirect to [Step 5AB](#step-5AB).
+On POST success, redirect to [Step 5AB](#step-5ab).
 
 ## Step 4
 
@@ -112,7 +112,7 @@ Form with:
 
 * Choice of party (dropdown, required)
 
-On POST, validate value is, in fact, a party, and on success, write to psql and redirect to [Step 5VR](#step-5VR).
+On POST, validate value is, in fact, a party, and on success, write to psql and redirect to [Step 5VR](#step-5vr).
 
 ## Step 5VR
 
@@ -132,7 +132,7 @@ Form with:
 
 We require Driver's license or state-issued ID number. `NONE` is not an option for the Advanced Ballot flow.
 
-On POST, store the ID number. Assemble the NVRIS payload and send to NVRIS. Wait for response. Cache the image in the psql session and redirect to [Step 6AB](#step-6AB).
+On POST, store the ID number. Assemble the NVRIS payload and send to NVRIS. Wait for response. Cache the image in the psql session and redirect to [Step 6AB](#step-6ab).
 
 ## Step 6VR
 
@@ -184,7 +184,7 @@ On successful POST, redirect to [Step 8AB](#step-8ab).
 
 Confirmation receipt of emails sent.
 
-Add a link to the AB flow in [Step 1AB](#step-1AB). Since we have all the PII at this point, we just need the election selection(s) or permanent checkbox values.
+Add a link to the AB flow in [Step 1AB](#step-1ab). Since we have all the PII at this point, we just need the election selection(s) or permanent checkbox values.
 
 ## Step 8AB
 
