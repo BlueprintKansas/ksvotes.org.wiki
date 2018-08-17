@@ -65,7 +65,7 @@ Form with:
 
 On POST, the server should validate that either the checkbox was checked, or one or more elections were selected. If a primary election was selected, verify that the party was also selected. *TODO* We may need to stop the process here with an error if they are Unaffiliated and have selected a party.
 
-If the session already has all the PII necessary, then redirect to [Step 6AB](#step-6AB). Otherwise, a valid request should redirect to [Step 3AB](#step-3AB).
+If the session already has all the PII necessary, then redirect to [Step 6AB](#step-6ab). Otherwise, a valid request should redirect to [Step 3AB](#step-3AB).
 
 ## Step 2
 
