@@ -7,7 +7,7 @@ There are two ways to use `ref`.
 
 ### GET request
 
-If you enter `https://ksvotes.org/ref?ref=your-org` into your browser, the `your-org` ref code will be
+If you enter `https://www.ksvotes.org/ref?ref=your-org` into your browser, the `your-org` ref code will be
 saved and used for every registration until your browser is restarted.
 
 ### POST request
