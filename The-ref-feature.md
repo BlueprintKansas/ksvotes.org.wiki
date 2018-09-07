@@ -22,7 +22,7 @@ gather input, and then redirect to KSVotes.
 <body>
  <div>
   <h1>KSVotes.org test</h1>
-   <form id="ksvotes" method="POST" action="https://stage.ksvotes.org/ref?ref=wiki-example">
+   <form id="ksvotes" method="POST" action="https://www.ksvotes.org/ref?ref=wiki-example">
     <div>
      <input name="name_first" value="" > First Name
     </div>
