@@ -1,6 +1,6 @@
 ## Overview
 
-The Form Filler Service replaces NVRIS. It is integrated into the ksvotes.org Flask app directly, rather than as an external Lambda service. It relies on the [FormFiller](https://github.com/BlueprintKansas/form-filler-py) Python module to do the actual image manipulation.
+The Form Filler Service replaces [NVRIS](NVRIS). It is integrated into the ksvotes.org Flask app directly, rather than as an external Lambda service. It relies on the [FormFiller](https://github.com/BlueprintKansas/form-filler-py) Python module to do the actual image manipulation.
 
 ## Implementing a new form
 
