@@ -25,4 +25,4 @@ Determining the coordinates is the most time-consuming aspect. There is a helper
 % python bin/form-preview /av/ksav1/es
 ```
 
-In general, bigger numeric values move the X axis point "down" and bigger Y values to the "right".
+In general, bigger numeric values move the X axis point "right" and bigger Y values move "down".
