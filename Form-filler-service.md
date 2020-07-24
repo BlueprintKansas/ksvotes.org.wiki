@@ -19,3 +19,10 @@ Each Form requires:
    }
 ```
 The supported field types are `draw` (for text), `enclose` for drawing a line around a "select one" set of options, `fill` for a box that should be colored in, and `circle` (to wrap a perfect circle around an option). The `overlay` option is used to place a signature or other image over the top of the base image.
+
+Determining the coordinates is the most time-consuming aspect. There is a helper script in the repo to generate a pseudo form payload for working on coordinates. Example:
+```shell
+% python bin/form-preview /av/ksav1/es
+```
+
+In general, bigger numeric values move the X axis point "down" and bigger Y values to the "right".
