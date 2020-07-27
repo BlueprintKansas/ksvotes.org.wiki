@@ -10,6 +10,8 @@ There are two ways to use `ref`.
 If you enter `https://www.ksvotes.org/ref?ref=your-org` into your browser, the `your-org` ref code will be
 saved and used for every registration until your browser is restarted.
 
+You may use the alternate URL syntax `https://www.ksvotes.org/r/your-org` instead. The effect is the same.
+
 ### POST request
 
 You can host a form on your own server, in order to capture voter information before redirecting to KSVotes.org.
