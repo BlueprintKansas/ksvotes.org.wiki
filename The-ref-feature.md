@@ -3,6 +3,11 @@
 You can use the KSVotes `ref` feature to send a reference code to initiate a registration
 session.
 
+Remember: to specify a particular language, prefix any URL patterns with the language:
+
+* Spanish: https://www.ksvotes.org/es/ref?
+* English: https://www.ksvotes.org/en/ref?
+
 There are two ways to use `ref`.
 
 ### GET request
